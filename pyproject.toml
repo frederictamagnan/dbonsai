@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbonsai"
+version = "0.2.0"
+description = "DBonsai extracts related rows from SQL databases into pandas DataFrames for local analysis with optional Polars SQL support."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas>=1.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+polars = ["polars>=1.0,<3", "pyarrow>=12"]

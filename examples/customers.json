@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "batch_size": 1,
+    "sampling_strategy": "first"
+  },
+  "root": {
+    "table": "customers",
+    "sample_size": 10,
+    "columns": [
+      "name"
+    ],
+    "children": [
+      {
+        "table": "orders",
+        "parent_columns": [
+          "id",
+          "zone"
+        ],
+        "child_columns": [
+          "customer",
+          "area"
+        ],
+        "limit": 3,
+        "children": [
+          {
+            "table": "lines",
+            "parent_columns": [
+              "id"
+            ],
+            "child_columns": [
+              "order_id"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
